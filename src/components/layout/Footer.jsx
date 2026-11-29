@@ -57,6 +57,9 @@ function Footer() {
             <li>
               <Link to="/inquire">Institutional Loans</Link>
             </li>
+            <li>
+              <Link to="/admin">Curator Admin Portal</Link>
+            </li>
           </ul>
         </div>
 

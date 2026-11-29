@@ -102,6 +102,16 @@ function Navbar() {
                 Concierge
               </NavLink>
             </li>
+            <li>
+              <NavLink
+                to="/admin"
+                className={({ isActive }) =>
+                  `site-nav__link ${isActive ? 'active' : ''}`
+                }
+              >
+                Curator Admin
+              </NavLink>
+            </li>
           </ul>
         </nav>
 

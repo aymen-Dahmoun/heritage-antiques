@@ -1,10 +1,11 @@
-import { SearchX } from 'lucide-react'
+import { SearchX, Loader2 } from 'lucide-react'
 import PropTypes from 'prop-types'
 import { useDispatch, useSelector } from 'react-redux'
 import {
   resetFilters,
   selectCatalogSize,
   selectHasActiveFilters,
+  selectProductsLoading,
   selectVisibleProducts,
 } from '../../redux/slices/productSlice'
 import ProductCard from './ProductCard'
@@ -15,6 +16,7 @@ function ProductCatalog({ onSelectProduct }) {
   const products = useSelector(selectVisibleProducts)
   const totalCount = useSelector(selectCatalogSize)
   const hasActiveFilters = useSelector(selectHasActiveFilters)
+  const loading = useSelector(selectProductsLoading)
 
   return (
     <section
@@ -38,7 +40,20 @@ function ProductCatalog({ onSelectProduct }) {
         />
       </div>
 
-      {products.length > 0 ? (
+      {loading && products.length === 0 ? (
+        <div className="empty-state" style={{ minHeight: '300px' }}>
+          <Loader2
+            size={32}
+            className="spin-animation"
+            style={{
+              color: 'var(--p-vintage-green)',
+              animation: 'spin 1.2s linear infinite',
+            }}
+          />
+          <h3>Opening the Cabinet...</h3>
+          <p>Retrieving authenticated antiques and provenance dossiers.</p>
+        </div>
+      ) : products.length > 0 ? (
         <div className="product-grid">
           {products.map((product) => (
             <ProductCard

@@ -16,6 +16,15 @@ build/
 .env.test.local
 .env.production.local
 *.env.*
+!.env.example
+!*.env.example
+!**/.env.example
+
+# SQLite databases
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
 
 # Logs & debugging
 logs/
